@@ -43,11 +43,15 @@ def main() -> int:
 
     title = name.replace("_", " ").title()
     shutil.copytree(TEMPLATE, dest)
-    for f in dest.rglob("*"):
+    for f in list(dest.rglob("*")):
         if f.is_file():
             text = f.read_text(encoding="utf-8")
-            text = text.replace("{{PROJECT_TITLE}}", title).replace("{{DESCRIPTION}}", args.description)
+            text = (text.replace("{{PROJECT_TITLE}}", title)
+                        .replace("{{PROJECT_NAME}}", name)
+                        .replace("{{DESCRIPTION}}", args.description))
             f.write_text(text, encoding="utf-8")
+            if "{{PROJECT_NAME}}" in f.name:
+                f.rename(f.with_name(f.name.replace("{{PROJECT_NAME}}", name)))
 
     index = ROOT / args.category / "README.md"
     content = index.read_text(encoding="utf-8")

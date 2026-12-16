@@ -1,0 +1,8 @@
+python-dotenv
+
+# Likely needed for this agent; uncomment as you build it:
+# anthropic
+# pandas
+# matplotlib
+# plotly
+# streamlit

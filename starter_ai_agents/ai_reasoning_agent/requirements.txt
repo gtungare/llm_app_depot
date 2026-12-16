@@ -1,0 +1,5 @@
+python-dotenv
+
+# Likely needed for this agent; uncomment as you build it:
+# anthropic
+# streamlit

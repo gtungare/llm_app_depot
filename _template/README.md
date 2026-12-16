@@ -23,7 +23,7 @@ cp .env.example .env           # add your API keys
 ## Run
 
 ```bash
-python app.py
+python {{PROJECT_NAME}}.py
 ```
 
 ## How it works
