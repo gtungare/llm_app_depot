@@ -1,0 +1,2 @@
+# Add the packages this project needs
+python-dotenv
